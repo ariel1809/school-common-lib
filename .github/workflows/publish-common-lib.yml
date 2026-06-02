@@ -21,10 +21,10 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-          # setup-java configure automatiquement settings.xml pour GitHub Packages [[10]]
+          cache: maven
+          # setup-java configure automatiquement settings.xml pour GitHub Packages ✅
 
-      - name: 🚀 Publish to GitHub Packages
-        working-directory: ./common-lib
+      - name: 🚀 Deploy to GitHub Packages
         run: mvn --batch-mode deploy
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
