@@ -89,9 +89,9 @@
 
     <distributionManagement>
         <repository>
-            <id>commonlibschool</id>
-            <name>common-lib-school</name>
-            <url>${nexus-common-lib-school.repository}</url>
+            <id>github</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/ariel1809/school-common-lib</url>
         </repository>
     </distributionManagement>
 </project>
