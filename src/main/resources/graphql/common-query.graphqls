@@ -1,0 +1,49 @@
+# Shared dynamic-query contract, reused by every service's GraphQL schema.
+# Services add their own `type Query`, entity types and `XxxPage` types; these
+# building blocks (filter tree, sort, paging, field metadata) stay defined once here.
+#
+# Services must set `spring.graphql.schema.locations=classpath*:graphql/**/` so this
+# file is picked up from the common-lib jar alongside the service's own *.graphqls.
+
+enum LogicOp { AND OR }
+
+enum FilterOp { EQ NE GT GTE LT LTE LIKE STARTS ENDS IN BETWEEN IS_NULL IS_NOT_NULL }
+
+enum SortDir { ASC DESC }
+
+enum FieldType { STRING NUMBER BOOLEAN DATE DATETIME ENUM UUID ID }
+
+input FilterCondition {
+  field: String!
+  op: FilterOp!
+  value: String
+  values: [String!]
+}
+
+input FilterGroup {
+  op: LogicOp! = AND
+  conditions: [FilterCondition!]
+  groups: [FilterGroup!]
+}
+
+input SortInput {
+  field: String!
+  direction: SortDir! = ASC
+}
+
+input PageInput {
+  page: Int = 0
+  size: Int = 20
+}
+
+"Self-describing metadata for one queryable field; drives the column selector and filter builder on the client."
+type FieldMeta {
+  name: String!
+  path: String!
+  type: FieldType!
+  label: String!
+  defaultVisible: Boolean!
+  filterable: Boolean!
+  sortable: Boolean!
+  enumOptions: [String!]
+}
