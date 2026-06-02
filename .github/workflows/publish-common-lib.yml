@@ -24,6 +24,7 @@ jobs:
           # setup-java configure automatiquement settings.xml pour GitHub Packages [[10]]
 
       - name: 🚀 Publish to GitHub Packages
-        run: mvn --batch-mode deploy -f common-lib/pom.xml
+        working-directory: ./common-lib
+        run: mvn --batch-mode deploy
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
